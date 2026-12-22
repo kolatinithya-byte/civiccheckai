@@ -1,17 +1,14 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivicCheck AI</title>
-<style>body{font:16px system-ui;max-width:620px;margin:auto;padding:16px;color:#14285a}input,select,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin:4px 0 10px}.error{border-left:4px solid #c0232c}.warning{border-left:4px solid #b07800}.error,.warning{padding:6px 10px;margin:8px 0}pre{overflow:auto;font-size:12px}</style>
-<h1>CivicCheck AI</h1><p>Checks and suggests only. The government authority decides.</p>
-<form id="f"><select name="service" id="svc"></select><select name="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
-<input name="name" placeholder="Full name"><input name="dob" placeholder="Date of birth DD/MM/YYYY"><input name="mobile" placeholder="Mobile"><input name="pin" placeholder="PIN code"><input name="income" placeholder="Annual income"><input name="address" placeholder="Address">
-<label>Proof (JPG or PNG)<input type="file" name="document" accept="image/jpeg,image/png"></label><button>Check application</button></form>
-<div id="out" aria-live="polite"></div><button id="a">Show audit trail</button><pre id="log"></pre>
-<script>
-const $=i=>document.getElementById(i),f=$("f"),out=$("out");
-fetch("/api/services").then(r=>r.json()).then(s=>Object.keys(s).forEach(k=>$("svc").add(new Option(k.replaceAll("_"," "),k))));
-f.onsubmit=async e=>{e.preventDefault();out.textContent="Checking…";
- try{const r=await fetch("/api/validate",{method:"POST",body:new FormData(f)}),d=await r.json();out.textContent=d.error||(d.issues.length?"":"No issues found by these checks.");
- (d.issues||[]).forEach(i=>{const p=document.createElement("div");p.className=i.severity;p.textContent=`${i.field}: ${i.message}`;
-  if(i.suggestion){const b=document.createElement("button");b.textContent="Use in my draft: "+i.suggestion;b.onclick=()=>{f.elements[i.field].value=i.suggestion;f.requestSubmit()};p.append(b)}out.append(p)})}
- catch{out.textContent="Could not check. Try again."}};
-$("a").onclick=async()=>{const d=await(await fetch("/api/audit")).json();$("log").textContent="Chain intact: "+d.intact+"\n"+d.entries.map(x=>x[0]+" "+x[1]).join("\n")};
-</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivicCheck AI</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><b>CivicCheck AI</b><nav><a href="#home">Home</a><a href="#apply">Apply</a><a href="#track">Track</a><a href="#officer">Officer</a></nav></header>
+<main>
+<section id="home"><div class="hero"><h1>Catch mistakes before they become rejections.</h1><p>Check your application, understand each issue in your language, and submit with fewer errors.</p><a class="btn" href="#apply">Start an application</a></div>
+<div class="cards"><div class="card"><h3>1. Fill and attach</h3><p>Choose a service, enter your details and add a JPG or PNG proof.</p></div><div class="card"><h3>2. Check and fix</h3><p>See issues in English, Hindi or Telugu. You decide which suggestions to accept.</p></div><div class="card"><h3>3. Submit and track</h3><p>Get a reference number. An officer makes the decision.</p></div></div></section>
+<section id="apply" hidden><h2>New application</h2><form id="f" class="card">
+<label>Service<select name="service" id="svc"></select></label><label>Language for explanations<select name="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label>
+<label>Full name<input name="name"></label><label>Date of birth (DD/MM/YYYY)<input name="dob"></label><label>Mobile<input name="mobile" inputmode="tel"></label><label>PIN code<input name="pin" inputmode="numeric"></label><label>Annual income (₹)<input name="income" inputmode="numeric"></label><label>Address<input name="address"></label>
+<label>Proof (JPG or PNG, up to 3 MB)<input type="file" name="document" accept="image/jpeg,image/png"></label>
+<button name="act" value="validate">Check</button> <button name="act" value="submit">Submit for review</button></form><div id="out" aria-live="polite"></div></section>
+<section id="track" hidden><h2>Track an application</h2><form id="t" class="card"><label>Reference number<input name="ref" required></label><button>Check status</button><p id="ts"></p></form></section>
+<section id="officer" hidden><h2>Officer dashboard</h2><form id="login" class="card"><label>Password<input type="password" name="password" required></label><button>Sign in</button><p id="le"></p></form>
+<div id="dash" hidden><button id="refresh">Refresh</button> <button id="logout">Sign out</button><div id="list"></div><div class="card"><h3>Audit trail</h3><div id="log"></div></div></div></section>
+</main><footer>Student project by Team CodeX, Pragati University. Not a government website. Use sample data only.</footer><script src="/static/app.js"></script></body></html>

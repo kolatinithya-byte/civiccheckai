@@ -27,4 +27,15 @@ def test_api_and_audit(tmp_path, monkeypatch):
     client = server.app.test_client()
     res = client.post("/api/validate", data={**GOOD, "service": "scholarship", "document": (png, "id.png")})
     assert res.json["issues"] == []
+    assert client.get("/api/audit").status_code == 401
+    png = io.BytesIO()
+    Image.new("RGB", (20, 20)).save(png, "PNG")
+    png.seek(0)
+    ref = client.post("/api/submit", data={**GOOD, "service": "scholarship", "document": (png, "id.png")}).json["ref"]
+    monkeypatch.setenv("OFFICER_PASSWORD", "test-pass")
+    assert client.post("/api/login", json={"password": "wrong"}).status_code == 401
+    client.post("/api/login", json={"password": "test-pass"})
+    assert client.get("/api/applications").json[0]["ref"] == ref
+    client.post(f"/api/applications/{ref}", json={"status": "Approved"})
+    assert client.get(f"/api/status/{ref}").json["status"] == "Approved"
     assert client.get("/api/audit").json["intact"] is True
