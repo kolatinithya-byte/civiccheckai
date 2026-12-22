@@ -1,0 +1,5 @@
+flask
+pillow
+pytesseract
+scikit-learn
+pytest

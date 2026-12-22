@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CivicCheck AI</title>
+<style>body{font:16px system-ui;max-width:620px;margin:auto;padding:16px;color:#14285a}input,select,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin:4px 0 10px}.error{border-left:4px solid #c0232c}.warning{border-left:4px solid #b07800}.error,.warning{padding:6px 10px;margin:8px 0}pre{overflow:auto;font-size:12px}</style>
+<h1>CivicCheck AI</h1><p>Checks and suggests only. The government authority decides.</p>
+<form id="f"><select name="service" id="svc"></select><select name="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select>
+<input name="name" placeholder="Full name"><input name="dob" placeholder="Date of birth DD/MM/YYYY"><input name="mobile" placeholder="Mobile"><input name="pin" placeholder="PIN code"><input name="income" placeholder="Annual income"><input name="address" placeholder="Address">
+<label>Proof (JPG or PNG)<input type="file" name="document" accept="image/jpeg,image/png"></label><button>Check application</button></form>
+<div id="out" aria-live="polite"></div><button id="a">Show audit trail</button><pre id="log"></pre>
+<script>
+const $=i=>document.getElementById(i),f=$("f"),out=$("out");
+fetch("/api/services").then(r=>r.json()).then(s=>Object.keys(s).forEach(k=>$("svc").add(new Option(k.replaceAll("_"," "),k))));
+f.onsubmit=async e=>{e.preventDefault();out.textContent="Checking…";
+ try{const r=await fetch("/api/validate",{method:"POST",body:new FormData(f)}),d=await r.json();out.textContent=d.error||(d.issues.length?"":"No issues found by these checks.");
+ (d.issues||[]).forEach(i=>{const p=document.createElement("div");p.className=i.severity;p.textContent=`${i.field}: ${i.message}`;
+  if(i.suggestion){const b=document.createElement("button");b.textContent="Use in my draft: "+i.suggestion;b.onclick=()=>{f.elements[i.field].value=i.suggestion;f.requestSubmit()};p.append(b)}out.append(p)})}
+ catch{out.textContent="Could not check. Try again."}};
+$("a").onclick=async()=>{const d=await(await fetch("/api/audit")).json();$("log").textContent="Chain intact: "+d.intact+"\n"+d.entries.map(x=>x[0]+" "+x[1]).join("\n")};
+</script>

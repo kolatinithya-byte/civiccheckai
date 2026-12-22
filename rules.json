@@ -1,0 +1,3 @@
+{"income_certificate":{"required":["name","dob","mobile","pin","income","address"],"min_age":18,"max_income":0},
+ "scholarship":{"required":["name","dob","mobile","income"],"min_age":10,"max_income":250000},
+ "old_age_pension":{"required":["name","dob","address","income"],"min_age":60,"max_income":200000}}
