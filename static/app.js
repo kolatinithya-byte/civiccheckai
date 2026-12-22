@@ -66,3 +66,5 @@ $("login").onsubmit = async e => {
 $("refresh").onclick = load;
 $("logout").onclick = async () => { await post("/api/logout"); load(); };
 route();
+$("skip").onclick = () => $("main").focus();
+document.querySelectorAll("[data-size]").forEach(b => b.onclick = () => document.documentElement.style.fontSize = b.dataset.size + "%");
