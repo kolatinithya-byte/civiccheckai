@@ -1,20 +1,29 @@
-<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CivicCheck AI</title>
-<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f0f4ff}header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.08)}.logo{font-weight:800;font-size:22px;color:#2563eb}.wrap{max-width:900px;margin:20px auto;padding:0 16px}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 4px 20px rgba(0,0,0,.06)}label{font-weight:700;display:block;margin:14px 0 6px}input,select{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;font-size:16px}button{width:100%;padding:14px;background:#2563eb;color:#fff;border:0;border-radius:10px;font-size:18px;font-weight:800;cursor:pointer;margin-top:18px}.result{padding:16px;border-radius:12px;margin-top:16px;display:none}.ok{background:#dcfce7}.bad{background:#fee2e2}.warn{background:#fef9c3}.score{font-size:48px;text-align:center}.pill{display:inline-block;padding:6px 12px;border-radius:20px;background:#eee;margin:4px;font-size:13px;cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}</style>
-</head><body>
-<header><div class="logo">✓ CivicCheck AI</div><div>Govt. of AP • Demo</div></header>
-<div class="wrap"><div class="card"><h1>Check Before You Submit</h1><p>AI-powered verification for AP Welfare Schemes.</p>
-<label>Scheme</label><select id="service"><option value="">Select...</option><option>Old Age Pension</option><option>Amma Vodi</option><option>Rythu Bharosa</option><option>Ration Card</option></select>
-<div class="row"><div><label>Full Name</label><input id="name" placeholder="Ravi Kumar"></div><div><label>Aadhaar</label><input id="aadhaar" placeholder="12-digit"></div></div>
-<label>Date of Birth</label><input id="dob" type="date">
-<button onclick="v()">VALIDATE →</button><div id="r" class="result"></div>
-<div><b>Try:</b><span class="pill" onclick="d1()">Empty → 20</span><span class="pill" onclick="d2()">Age Fail</span><span class="pill" onclick="d3()">Perfect → 100</span></div>
-<p style="font-size:13px;color:#666;margin-top:16px">Note: Static demo for GitHub Pages. Full Python + OCR version runs on localhost:5000</p>
-</div></div>
-<script>
-function d1(){document.getElementById('service').value='';document.getElementById('name').value='';v();}
-function d2(){document.getElementById('service').value='Old Age Pension';document.getElementById('name').value='Ravi Kumar';document.getElementById('aadhaar').value='123456789012';document.getElementById('dob').value='1980-05-12';v();}
-function d3(){document.getElementById('service').value='Old Age Pension';document.getElementById('name').value='Ravi Kumar';document.getElementById('aadhaar').value='123456789012';document.getElementById('dob').value='1960-05-12';v();}
-function v(){let s=document.getElementById('service').value,n=document.getElementById('name').value,a=document.getElementById('aadhaar').value,d=document.getElementById('dob').value,r=document.getElementById('r');r.style.display='block';if(!s||!n||!a||!d){r.className='result bad';r.innerHTML='<div class="score">20/100 ❌</div><b>REJECTED - Incomplete</b><br>Fill all fields';return;}let age=new Date().getFullYear()-new Date(d).getFullYear();if(s==='Old Age Pension'&&age<60){r.className='result warn';r.innerHTML='<div class="score">55/100 ⚠️</div><b>NOT ELIGIBLE</b><br>Age '+age+', Need 60+';return;}r.className='result ok';r.innerHTML='<div class="score">100/100 ✅</div><b>READY TO SUBMIT!</b><br>Age '+age+' - Eligible';}
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivicCheck AI — Smart Validation. Transparent Governance.</title>
+    <meta
+      name="description"
+      content="An AI-powered pre-submission validation platform prototype for Indian public-service applications. Independent hackathon prototype, not an official government service."
+    />
+    <meta property="og:title" content="CivicCheck AI — Smart Validation. Transparent Governance." />
+    <meta
+      property="og:description"
+      content="Identify errors, format mismatches, and document inconsistencies before submitting Indian public-service applications."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F6F8FB] text-[#0F172A] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
